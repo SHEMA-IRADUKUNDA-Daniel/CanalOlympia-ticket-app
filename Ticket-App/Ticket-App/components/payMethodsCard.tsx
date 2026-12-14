@@ -1,32 +1,38 @@
-import React, { useState } from "react";
+import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import MastercardIcon from "./masteCardIcon";
 import VisaIcon from "./VisaCardIcon";
 import MTNIcon from "./mtnIcon";
 import AirtelIcon from "./airtelIcon";
+import { PaymentMethodId, paymentMethodsCardProp } from "@/interface";
 
-const paymentMethods = [
+export const paymentMethods: {
+  id: PaymentMethodId;
+  name: string;
+  icon: React.ComponentType<{ width?: number; height?: number; size?: number }>;
+}[] = [
   { id: "mastercard", name: "Master Card", icon: MastercardIcon },
   { id: "visa", name: "Visa Card", icon: VisaIcon },
   { id: "mtn", name: "MTN Money", icon: MTNIcon },
   { id: "airtel", name: "Airtel Money", icon: AirtelIcon },
 ];
 
-const PayMethodsCard = () => {
-  const [selected, setSelected] = useState<string | null>(null);
+const PayMethodsCard = ({ selected, onSelect }: paymentMethodsCardProp) => {
   return (
-    <View className="flex-1 justify-center items-center bg-white rounded-2xl mx-4 mt-10 p-5">
+    <View className="justify-center items-center bg-white rounded-2xl  mt-5 p-5">
       <Text className="font-poppins-bold text-sm">Select payment method</Text>
 
-      <View className="mt-5 w-full space-y-4">
+      <View className="mt-3 w-full space-y-4">
         {paymentMethods.map(({ id, name, icon: Icon }) => (
           <TouchableOpacity
             key={id}
-            onPress={() => setSelected(id)}
-            className="flex-row justify-between items-center bg-gray-100 p-3 rounded-xl"
+            onPress={() => onSelect(id)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected === id }}
+            className="flex-row justify-between items-center bg-gray-100 p-2 rounded-xl"
           >
             <View className="flex-row items-center space-x-8">
-              <Icon width={50} height={50} />
+              <Icon width={40} height={40} size={40} />
               <Text className="font-roboto-bold text-sm">{name}</Text>
             </View>
 

@@ -1,10 +1,22 @@
 import { Text, TouchableOpacity } from "react-native";
 import { datesType } from "@/interface";
 
-const Dates = ({ date, day, className }: datesType) => {
+const Dates = ({ date, day, selected, onPress }: datesType) => {
   return (
-    <TouchableOpacity className="flex-col justify-center bg-primary  items-center p-4 rounded-2xl mt-10">
-      <Text className="text-[#767577] font-roboto-bold mb-2">{day}</Text>
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.8}
+      className={`flex-col justify-center items-center p-4 rounded-2xl mt-10 ${
+        selected ? "bg-secondary" : "bg-primary"
+      }`}
+    >
+      <Text
+        className={`font-roboto-bold mb-2 ${
+          selected ? "text-white/80" : "text-[#767577]"
+        }`}
+      >
+        {day}
+      </Text>
       <Text className="text-white font-poppins-bold">{date}</Text>
     </TouchableOpacity>
   );

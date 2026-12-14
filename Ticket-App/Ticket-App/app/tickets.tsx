@@ -14,6 +14,8 @@ import { useState } from "react";
 import Ticket from "@/components/ticket";
 import EmptyState from "@/components/empytStateTicket";
 import { TicketType } from "@/interface";
+import { useAppStore } from "@/store";
+import { isPast } from "@/utils";
 
 if (Platform.OS === "android") {
   UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -22,27 +24,36 @@ const TABS = ["upcoming", "reserved", "past"];
 
 const Tickets = () => {
   const [activeTab, setActiveTab] = useState("upcoming");
-  const [upcomingTickets, setUpcomingTickets] = useState<TicketType[]>([
-    { id: "1" },
-  ]);
+  const tickets = useAppStore((state) => state.tickets);
+  const deleteTicket = useAppStore((state) => state.deleteTicket);
+
+  const upcomingTickets = tickets.filter((t) => !isPast(t.date, t.time));
+  const pastTickets = tickets.filter((t) => isPast(t.date, t.time));
+
   const handleDeleteTicket = (id: string) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setTimeout(() => {
-      setUpcomingTickets((prev) => prev.filter((ticket) => ticket.id !== id));
-    }, 300);
+    deleteTicket(id);
   };
+
+  const renderList = (data: TicketType[], canDelete: boolean) => (
+    <FlatList
+      data={data}
+      keyExtractor={(ticket) => ticket.id}
+      renderItem={({ item }) => (
+        <Ticket
+          ticket={item}
+          onDelete={canDelete ? () => handleDeleteTicket(item.id) : undefined}
+        />
+      )}
+      contentContainerStyle={{ paddingTop: 16, paddingBottom: 40 }}
+      showsVerticalScrollIndicator={false}
+    />
+  );
+
   const renderContent = () => {
     if (activeTab === "upcoming") {
       return upcomingTickets.length ? (
-        <FlatList
-          data={upcomingTickets}
-          keyExtractor={(_, index) => index.toString()}
-          renderItem={(item) => (
-            <Ticket onDelete={() => handleDeleteTicket(item.item.id)} />
-          )}
-          contentContainerStyle={{ paddingTop: 16, paddingBottom: 120 }}
-          showsVerticalScrollIndicator={false}
-        />
+        renderList(upcomingTickets, true)
       ) : (
         <EmptyState text="You don't have any upcoming tickets yet." />
       );
@@ -52,7 +63,11 @@ const Tickets = () => {
       return <EmptyState text="You don't have any reserved tickets yet." />;
     }
 
-    return <EmptyState text="You don't have any past tickets yet." />;
+    return pastTickets.length ? (
+      renderList(pastTickets, false)
+    ) : (
+      <EmptyState text="You don't have any past tickets yet." />
+    );
   };
 
   return (
@@ -100,9 +115,7 @@ const Tickets = () => {
       </View>
       <View className="flex-1 px-3">{renderContent()}</View>
 
-      <View className="flex-1 justify-end ">
-        <NavigationBar />
-      </View>
+      <NavigationBar />
     </View>
   );
 };

@@ -14,6 +14,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FontAwesome, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useAppStore } from "@/store";
 
 const Login = () => {
   const router = useRouter();
@@ -23,9 +24,23 @@ const Login = () => {
     password: "",
   });
 
+  const login = useAppStore((state) => state.login);
+  const [error, setError] = useState<string | null>(null);
+
   const handleLogin = () => {
-    console.log("Profile updated:", formData);
-    router.push("/");
+    const email = formData.email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (!formData.password) {
+      setError("Enter your password.");
+      return;
+    }
+    setError(null);
+    // No auth server yet: sign the user in locally using their email.
+    login({ name: email.split("@")[0], email });
+    router.replace("/");
   };
 
   const googleSvg = `
@@ -98,6 +113,8 @@ const Login = () => {
                 placeholder="Password..."
                 placeholderTextColor="#767577"
                 keyboardType="default"
+                secureTextEntry
+                autoCapitalize="none"
                 value={formData.password}
                 onChangeText={(text) =>
                   setFormData({ ...formData, password: text })
@@ -110,6 +127,11 @@ const Login = () => {
                 style={{ marginRight: 10 }}
               />
             </View>
+            {error && (
+              <Text className="text-red-400 font-roboto-medium text-sm mb-3 ml-4">
+                {error}
+              </Text>
+            )}
             <TouchableOpacity onPress={handleLogin}>
               <View
                 style={{
@@ -133,7 +155,7 @@ const Login = () => {
             </TouchableOpacity>
             <TouchableOpacity>
               <Text className="text-blue-400 text-right mb-4">
-                Forgot passowrd?
+                Forgot password?
               </Text>
             </TouchableOpacity>
             <View className="flex-row">

@@ -14,8 +14,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FontAwesome, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useAppStore } from "@/store";
 
-const Login = () => {
+const Signup = () => {
   const router = useRouter();
   const [formData, setFormData] = useState({
     fullName: "",
@@ -25,9 +26,32 @@ const Login = () => {
     reapeatPassword: "",
   });
 
-  const handleLogin = () => {
-    console.log("Profile updated:", formData);
-    router.push("/");
+  const login = useAppStore((state) => state.login);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSignup = () => {
+    const email = formData.email.trim();
+    const username = formData.username.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (username.length < 2) {
+      setError("Choose a username of at least 2 characters.");
+      return;
+    }
+    if (formData.password.length < 6) {
+      setError("Use a password of at least 6 characters.");
+      return;
+    }
+    if (formData.password !== formData.reapeatPassword) {
+      setError("The passwords don't match.");
+      return;
+    }
+    setError(null);
+    // No auth server yet: create the account locally.
+    login({ name: username, email });
+    router.replace("/");
   };
 
   const googleSvg = `
@@ -119,6 +143,8 @@ const Login = () => {
                 placeholder="Password..."
                 placeholderTextColor="#767577"
                 keyboardType="default"
+                secureTextEntry
+                autoCapitalize="none"
                 value={formData.password}
                 onChangeText={(text) =>
                   setFormData({ ...formData, password: text })
@@ -137,6 +163,8 @@ const Login = () => {
                 placeholder="Repeat Password..."
                 placeholderTextColor="#767577"
                 keyboardType="default"
+                secureTextEntry
+                autoCapitalize="none"
                 value={formData.reapeatPassword}
                 onChangeText={(text) =>
                   setFormData({ ...formData, reapeatPassword: text })
@@ -149,7 +177,12 @@ const Login = () => {
                 style={{ marginRight: 10 }}
               />
             </View>
-            <TouchableOpacity onPress={handleLogin}>
+            {error && (
+              <Text className="text-red-400 font-roboto-medium text-sm mb-3 ml-4">
+                {error}
+              </Text>
+            )}
+            <TouchableOpacity onPress={handleSignup}>
               <View
                 style={{
                   shadowColor: "#BC002E",
@@ -220,4 +253,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Signup;

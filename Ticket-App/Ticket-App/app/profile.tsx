@@ -17,12 +17,15 @@ import * as ImagePicker from "expo-image-picker";
 
 import { NavigationBar } from "@/components/navBar";
 import { useRouter } from "expo-router";
+import { useAppStore } from "@/store";
 
 const Profile = () => {
   const [accountNotifications, setAccountNotifications] = useState(false);
   const [announcements, setAnnouncements] = useState(false);
 
   const router = useRouter();
+  const user = useAppStore((state) => state.user);
+  const logout = useAppStore((state) => state.logout);
 
   const [imageUri, setImageUri] = useState<string | null>(null);
 
@@ -36,7 +39,7 @@ const Profile = () => {
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
       quality: 1,
@@ -86,8 +89,13 @@ const Profile = () => {
           </TouchableOpacity>
         </View>
         <Text className="text-center text-white mt-3 text-lg font-poppins-semibold">
-          SHEMA IRADUKUNDA Daniel
+          {user?.name ?? "Guest"}
         </Text>
+        {user && (
+          <Text className="text-center text-white/60 font-roboto text-sm">
+            {user.email}
+          </Text>
+        )}
         <View>
           <View className="mx-3 mt-7 space-y-5">
             <Text className="text-white font-poppins-semibold text-lg">
@@ -150,7 +158,10 @@ const Profile = () => {
         </View>
         <TouchableOpacity
           className="flex-row justify-center  bg-primary   items-center  mt-10 rounded-full shadow-lg"
-          onPress={() => router.push("/login")}
+          onPress={() => {
+            logout();
+            router.replace("/login");
+          }}
           style={{
             paddingVertical: 12,
             paddingHorizontal: 24,
@@ -159,7 +170,7 @@ const Profile = () => {
         >
           <MaterialIcons name="logout" size={24} color="#BC002E" />
           <Text className="text-white   font-roboto-medium  ml-8 text-base">
-            Logout
+            {user ? "Logout" : "Log in"}
           </Text>
         </TouchableOpacity>
       </View>

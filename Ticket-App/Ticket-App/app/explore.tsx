@@ -10,39 +10,26 @@ import { NavigationBar } from "@/components/navBar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Days from "@/components/dayComp";
 import { useState } from "react";
-import { dashboardMoviesType } from "@/interface";
 import DashMovieCard from "@/components/dashMovieCard";
+import EmptyState from "@/components/empytStateTicket";
+import { movies, useAppStore } from "@/store";
+import { useRouter } from "expo-router";
+import { CINEMA_NAME, upcomingDays } from "@/utils";
 
 const TABS = ["Showing now", "Upcoming"];
+
 const Explore = () => {
+  const router = useRouter();
+  const startBooking = useAppStore((state) => state.startBooking);
+  const days = upcomingDays(6);
   const [activeTab, setActiveTab] = useState("Showing now");
-  const [ShowingMovies, setShowingMovies] = useState<dashboardMoviesType[]>([
-    { id: "1" },
-  ]);
-  const renderContent = () => {
-    if (activeTab === "Showing now") {
-      return ShowingMovies.length ? (
-        <FlatList
-          data={ShowingMovies}
-          keyExtractor={(_, index) => index.toString()}
-          renderItem={() => <DashMovieCard />}
-        />
-      ) : (
-        <Text>Hi</Text>
-      );
-    } else {
-      return <Text className="text-white">Hi</Text>;
-    }
-  };
-  const days = [
-    { day: "Mon", date: "12" },
-    { day: "Tue", date: "13" },
-    { day: "Wed", date: "14" },
-    { day: "Thu", date: "15" },
-    { day: "Fri", date: "16" },
-    { day: "Sat", date: "17" },
-    { day: "Sun", date: "18" },
-  ];
+  const [selectedDate, setSelectedDate] = useState(days[0].iso);
+
+  const isShowingTab = activeTab === "Showing now";
+  const list = movies.filter((m) =>
+    isShowingTab ? m.status === "showing" : m.status === "upcoming",
+  );
+
   return (
     <View className="flex-1 bg-black">
       <StatusBar barStyle="light-content" />
@@ -59,30 +46,31 @@ const Explore = () => {
       />
 
       <View className="flex-row px-3 pt-20 justify-between items-center ">
-        <TouchableOpacity className="bg-white p-3 rounded-2xl">
+        <View className="bg-white p-3 rounded-2xl">
           <MaterialCommunityIcons name="map-marker" size={24} color="#BC002E" />
-        </TouchableOpacity>
+        </View>
         <View className="flex-col justify-center items-center bg-primary space-y-1 px-4 py-3 rounded-2xl ">
-          <TouchableOpacity className="flex-row items-center space-x-1   ">
-            <Text className="text-[#767577] font-roboto-bold text-sm">
-              Cinema location
-            </Text>
-            <MaterialCommunityIcons
-              name="chevron-down"
-              size={24}
-              color="#767577"
-            ></MaterialCommunityIcons>
-          </TouchableOpacity>
+          <Text className="text-[#767577] font-roboto-bold text-sm">
+            Cinema location
+          </Text>
           <Text className="text-white font-poppins-bold text-sm">
-            Canal Olympia Rebero
+            {CINEMA_NAME}
           </Text>
         </View>
       </View>
-      <View className="flex-row justify-between  px-4">
-        {days.slice(1, 7).map((item) => (
-          <Days key={item.date} day={item.day} date={item.date} />
-        ))}
-      </View>
+      {isShowingTab && (
+        <View className="flex-row justify-between  px-4">
+          {days.map((item) => (
+            <Days
+              key={item.iso}
+              day={item.day}
+              date={item.date}
+              selected={item.iso === selectedDate}
+              onPress={() => setSelectedDate(item.iso)}
+            />
+          ))}
+        </View>
+      )}
       <View className="flex-row justify-around px-4 mt-5 ">
         {TABS.map((tab) => {
           const isActive = activeTab === tab;
@@ -99,7 +87,7 @@ const Explore = () => {
                   isActive ? "text-white" : "text-white/60"
                 }`}
               >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {tab}
               </Text>
 
               {isActive && (
@@ -109,10 +97,38 @@ const Explore = () => {
           );
         })}
       </View>
-      <View className="px-4">{renderContent()}</View>
-      <View className="flex-1 justify-end ">
-        <NavigationBar />
+      <View className="flex-1 px-4">
+        {list.length ? (
+          <FlatList
+            data={list}
+            keyExtractor={(movie) => movie.id}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingTop: 16 }}
+            renderItem={({ item }) => (
+              <DashMovieCard
+                movie={item}
+                onPress={
+                  isShowingTab
+                    ? () => {
+                        startBooking(item.id, selectedDate);
+                        router.push("/seats");
+                      }
+                    : undefined
+                }
+              />
+            )}
+          />
+        ) : (
+          <EmptyState
+            text={
+              isShowingTab
+                ? "No movies are showing right now."
+                : "No upcoming movies announced yet."
+            }
+          />
+        )}
       </View>
+      <NavigationBar />
     </View>
   );
 };

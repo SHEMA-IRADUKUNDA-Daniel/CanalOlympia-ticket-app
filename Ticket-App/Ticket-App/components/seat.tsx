@@ -1,17 +1,11 @@
 import { TouchableOpacity, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { SeatProps, seatType } from "@/interface";
+import { SeatProps } from "@/interface";
 
-const Seat = ({ onSeatPress, selectedSeats }: SeatProps) => {
-  const seatsData: seatType[] = Array.from({ length: 100 }).map((_, i) => ({
-    id: String(i + 1),
-    number: `D${i + 1}`,
-    isAvailable: Math.random() > 0.3,
-  }));
-
+const Seat = ({ seats, onSeatPress, selectedSeats }: SeatProps) => {
   return (
     <View className="flex-row flex-wrap justify-center gap-1 mt-10 px-3">
-      {seatsData.map((seat) => {
+      {seats.map((seat) => {
         const isSelected = selectedSeats.some((s) => s.id === seat.id);
 
         let color = "white";
@@ -23,6 +17,9 @@ const Seat = ({ onSeatPress, selectedSeats }: SeatProps) => {
             key={seat.id}
             disabled={!seat.isAvailable}
             onPress={() => onSeatPress(seat)}
+            accessibilityLabel={`Seat ${seat.number}${
+              seat.isAvailable ? "" : ", taken"
+            }`}
           >
             <MaterialCommunityIcons name="sofa" size={20} color={color} />
           </TouchableOpacity>
