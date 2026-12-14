@@ -189,6 +189,7 @@ const Signup = () => {
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.9,
                   shadowRadius: 6.3,
+                  borderRadius: 999,
                 }}
               >
                 <LinearGradient

@@ -47,13 +47,13 @@ const Card = ({
         value={value.number}
         onChangeText={(t) => onChange({ ...value, number: formatCardNumber(t) })}
       />
-      <View className="flex-row justify-between items-end mt-3">
+      <View className="flex-row justify-between items-end mt-3 gap-3">
         <View>
           <Text className="font-roboto-medium text-xs text-white mb-1">
             Exp Date
           </Text>
           <TextInput
-            className={inputClass}
+            className={`${inputClass} w-20`}
             placeholder="MM/YY"
             placeholderTextColor="rgba(255,255,255,0.5)"
             keyboardType="number-pad"
@@ -67,7 +67,7 @@ const Card = ({
             CVC Number
           </Text>
           <TextInput
-            className={inputClass}
+            className={`${inputClass} w-16`}
             placeholder="123"
             placeholderTextColor="rgba(255,255,255,0.5)"
             keyboardType="number-pad"

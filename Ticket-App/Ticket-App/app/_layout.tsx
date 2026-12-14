@@ -1,3 +1,5 @@
+import "../global.css";
+import "../nativewind-interop";
 import { Stack } from "expo-router";
 import {
   useFonts,

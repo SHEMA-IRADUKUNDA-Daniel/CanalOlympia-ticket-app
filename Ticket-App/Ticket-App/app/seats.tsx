@@ -184,7 +184,7 @@ const Seats = () => {
         </Text>
         <View className="mt-5 h-1 w-[80%] self-center bg-secondary rounded-full shadow-lg  " />
         <Screen />
-        <View style={{ marginTop: -60 }}>
+        <View style={{ marginTop: -16 }}>
           <Seat
             seats={seats}
             onSeatPress={toggleSeat}
