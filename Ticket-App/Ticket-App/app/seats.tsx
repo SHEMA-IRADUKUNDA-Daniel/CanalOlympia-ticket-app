@@ -182,9 +182,9 @@ const Seats = () => {
         <Text className="text-white text-center mt-8 font-poppins-bold text-sm">
           Screen
         </Text>
-        <View className="mt-5 h-1 w-[80%] self-center bg-secondary rounded-full shadow-lg  " />
+        <View className="mt-4 h-0.5 w-[90%] self-center bg-secondary rounded-full" />
         <Screen />
-        <View style={{ marginTop: -16 }}>
+        <View style={{ marginTop: 4 }}>
           <Seat
             seats={seats}
             onSeatPress={toggleSeat}

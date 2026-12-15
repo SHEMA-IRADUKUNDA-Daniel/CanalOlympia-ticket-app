@@ -27,7 +27,8 @@ export type Movie = {
   title: string;
   subtitle?: string;
   description: string;
-  image: any;
+  image: any; // full-screen background on Home
+  poster: any; // portrait card on Explore
   genres: string[];
   duration: string;
   releaseDate: string; // yyyy-mm-dd
@@ -58,6 +59,8 @@ export type AppState = {
   booking: Booking | null;
   tickets: TicketType[];
   user: User | null;
+  favorites: string[];
+  toggleFavorite: (movieId: string) => void;
   startBooking: (movieId: string, date?: string) => void;
   setShowtime: (date: string, time: string) => void;
   toggleSeat: (seat: seatType) => void;
@@ -133,7 +136,6 @@ export type CardProp = {
 
 export type MobileMoneyProp = {
   providerName: string;
-  logo: ReactNode;
   colors: [ColorValue, ColorValue, ...ColorValue[]];
   phone: string;
   onChange: (phone: string) => void;

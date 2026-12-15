@@ -10,7 +10,9 @@ const formatCardNumber = (text: string) =>
 
 const formatExpiry = (text: string) => {
   const digits = text.replace(/\D/g, "").slice(0, 4);
-  return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  return digits.length > 2
+    ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+    : digits;
 };
 
 const inputClass =
@@ -29,7 +31,7 @@ const Card = ({
       colors={colors}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      className="py-4 px-5 mt-5 w-full flex-col justify-between rounded-3xl shadow-lg"
+      className="py-4 px-5 w-full flex-col justify-between rounded-[20px]"
       style={{ minHeight: 170 }}
     >
       <View className="flex-row items-center justify-between">
@@ -45,7 +47,9 @@ const Card = ({
         keyboardType="number-pad"
         accessibilityLabel="Card number"
         value={value.number}
-        onChangeText={(t) => onChange({ ...value, number: formatCardNumber(t) })}
+        onChangeText={(t) =>
+          onChange({ ...value, number: formatCardNumber(t) })
+        }
       />
       <View className="flex-row justify-between items-end mt-3 gap-3">
         <View>
@@ -59,7 +63,9 @@ const Card = ({
             keyboardType="number-pad"
             accessibilityLabel="Expiry date"
             value={value.expiry}
-            onChangeText={(t) => onChange({ ...value, expiry: formatExpiry(t) })}
+            onChangeText={(t) =>
+              onChange({ ...value, expiry: formatExpiry(t) })
+            }
           />
         </View>
         <View>

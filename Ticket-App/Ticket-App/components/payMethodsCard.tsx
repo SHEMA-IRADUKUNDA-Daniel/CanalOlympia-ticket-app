@@ -13,41 +13,43 @@ export const paymentMethods: {
 }[] = [
   { id: "mastercard", name: "Master Card", icon: MastercardIcon },
   { id: "visa", name: "Visa Card", icon: VisaIcon },
-  { id: "mtn", name: "MTN Money", icon: MTNIcon },
-  { id: "airtel", name: "Airtel Money", icon: AirtelIcon },
+  { id: "mtn", name: "MTN Mobile Money", icon: MTNIcon },
+  { id: "airtel", name: "Airtel Mobile Money", icon: AirtelIcon },
 ];
 
+// Light-grey method list from the "Choose payment" design.
 const PayMethodsCard = ({ selected, onSelect }: paymentMethodsCardProp) => {
   return (
-    <View className="justify-center items-center bg-white rounded-2xl  mt-5 p-5">
-      <Text className="font-poppins-bold text-sm">Select payment method</Text>
+    <View className="bg-[#D9D9D9] rounded-[20px] mt-6 px-6 pt-4 pb-3">
+      <Text className="font-poppins-bold text-sm text-black text-center mb-2">
+        Select payment method
+      </Text>
 
-      <View className="mt-3 w-full space-y-4">
-        {paymentMethods.map(({ id, name, icon: Icon }) => (
+      {paymentMethods.map(({ id, name, icon: Icon }) => {
+        const isSelected = selected === id;
+        return (
           <TouchableOpacity
             key={id}
             onPress={() => onSelect(id)}
             accessibilityRole="radio"
-            accessibilityState={{ checked: selected === id }}
-            className="flex-row justify-between items-center bg-gray-100 p-2 rounded-xl"
+            accessibilityState={{ checked: isSelected }}
+            className="flex-row items-center py-2"
           >
-            <View className="flex-row items-center space-x-8">
-              <Icon width={40} height={40} size={40} />
-              <Text className="font-roboto-bold text-sm">{name}</Text>
+            <View className="w-12 items-center">
+              <Icon width={48} height={30} size={48} />
             </View>
-
-            <View
-              className={`w-6 h-6 rounded-full border-2 flex justify-center items-center ${
-                selected === id ? "border-primary" : "border-primary/50"
-              }`}
-            >
-              {selected === id && (
-                <View className="w-3 h-3 bg-primary rounded-full" />
+            <View className="w-px h-10 bg-black mx-4" />
+            <Text className="flex-1 font-roboto-bold text-[15px] text-black">
+              {name}
+            </Text>
+            <View className="w-5 h-5 rounded-full border border-primary items-center justify-center">
+              {isSelected && (
+                <View className="w-3.5 h-3.5 bg-primary rounded-full" />
               )}
             </View>
           </TouchableOpacity>
-        ))}
-      </View>
+        );
+      })}
     </View>
   );
 };

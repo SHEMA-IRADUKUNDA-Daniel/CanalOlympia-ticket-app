@@ -32,7 +32,10 @@ const Seat = ({ seats, onSeatPress, selectedSeats }: SeatProps) => {
                 accessibilityLabel={`Seat ${seat.number}${
                   seat.isAvailable ? "" : ", taken"
                 }`}
-                className={rowSeats.indexOf(seat) === 5 ? "ml-3" : ""}
+                // Three blocks (2 | 6 | 2) with two aisles, as in the design.
+                className={
+                  [2, 8].includes(rowSeats.indexOf(seat)) ? "ml-4" : ""
+                }
               >
                 <MaterialCommunityIcons name="sofa" size={22} color={color} />
               </TouchableOpacity>

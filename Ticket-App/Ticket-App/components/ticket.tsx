@@ -10,10 +10,10 @@ const Ticket = ({ ticket, onDelete }: TicketProps) => {
   const [showDeleteMenu, setShowDeleteMenu] = useState(false);
   return (
     <LinearGradient
-      colors={["#000", "#BC002D"]}
+      colors={["#5E0016", "#BC002E"]}
       start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 0 }}
-      className="rounded-2xl mb-4 pb-5"
+      end={{ x: 1, y: 1 }}
+      className="rounded-[20px] mb-4 pb-5"
     >
       <View className="flex-row p-5 justify-between">
         <View className="flex-1 pr-3">

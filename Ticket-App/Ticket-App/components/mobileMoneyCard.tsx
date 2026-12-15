@@ -2,9 +2,10 @@ import { LinearGradient } from "expo-linear-gradient";
 import { View, Text, TextInput } from "react-native";
 import { MobileMoneyProp } from "@/interface";
 
+// Mobile money card from the "MoMo payment" design: navy card, centred
+// prompt and the number after a fixed +250 prefix.
 const MobileMoneyCard = ({
   providerName,
-  logo,
   colors,
   phone,
   onChange,
@@ -14,28 +15,26 @@ const MobileMoneyCard = ({
       colors={colors}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      className="py-4 px-5 mt-5 w-full rounded-3xl shadow-lg"
+      className="py-6 px-5 w-full rounded-[20px] items-center"
+      style={{ minHeight: 160 }}
     >
-      <View className="flex-row items-center justify-between">
-        <Text className="text-white font-roboto-bold text-sm">
-          {providerName}
-        </Text>
-        {logo}
-      </View>
-      <Text className="font-roboto-medium text-xs text-white mt-3 mb-1">
-        Phone number
+      <Text className="text-white font-roboto text-base">
+        Enter your mobile money number
       </Text>
-      <TextInput
-        className="text-white font-roboto-bold text-base bg-white/15 rounded-lg px-2 py-2"
-        placeholder="07X XXX XXXX"
-        placeholderTextColor="rgba(255,255,255,0.5)"
-        keyboardType="phone-pad"
-        accessibilityLabel={`${providerName} phone number`}
-        value={phone}
-        onChangeText={(t) => onChange(t.replace(/[^\d]/g, "").slice(0, 10))}
-      />
-      <Text className="font-roboto text-xs text-white/70 mt-2">
-        You will get a prompt on this phone to approve the payment.
+      <View className="flex-row items-center mt-7 gap-4">
+        <Text className="text-white font-roboto text-base">+250</Text>
+        <TextInput
+          className="text-white font-roboto text-base bg-white/10 rounded-lg px-3 py-2 w-40"
+          placeholder="78X XXX XXX"
+          placeholderTextColor="rgba(255,255,255,0.45)"
+          keyboardType="phone-pad"
+          accessibilityLabel={`${providerName} number`}
+          value={phone}
+          onChangeText={(t) => onChange(t.replace(/\D/g, "").slice(0, 9))}
+        />
+      </View>
+      <Text className="font-roboto text-xs text-white/60 mt-4">
+        {providerName}: approve the payment on your phone.
       </Text>
     </LinearGradient>
   );

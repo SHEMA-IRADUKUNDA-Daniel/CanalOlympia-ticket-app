@@ -17,6 +17,7 @@ export const movies: Movie[] = [
     description:
       "Jake Sully and Neytiri's family grapples with grief after Jake and Neteyam's death, encountering a new, aggressive Na'vi tribe, the Ash People, who are led by the fiery Varang, as the conflict on Pandora escalates and a new moral focus emerges.",
     image: require("./assets/images/Avatar.jpg"),
+    poster: require("./assets/images/AvatarPoster.jpg"),
     genres: ["Action", "Fantasy", "Science Fiction", "Adventure"],
     duration: "3h 17m",
     releaseDate: "2025-12-19",
@@ -28,8 +29,21 @@ export const movies: Movie[] = [
     description:
       "Kevin Hart returns to the stage with his signature high-energy comedy, delivering hilarious observations about family life, aging, and the absurdities of modern society, while reflecting on his evolution as a comedian and the lessons learned from navigating fame, fatherhood, and the relentless pace of his career.",
     image: require("./assets/images/IsThisThingOn.png"),
+    poster: require("./assets/images/IsThisThingOn.png"),
     genres: ["Comedy", "Drama"],
     duration: "2h 01m",
+    releaseDate: "2025-12-19",
+    status: "showing",
+  },
+  {
+    id: "4",
+    title: "THE HOUSEMAID",
+    description:
+      "Trying to escape her past, Millie takes a job as a live-in maid for the wealthy Winchesters. What starts as a dream job turns dangerous as she uncovers the family's secrets, and learns that nothing in their perfect home is what it seems.",
+    image: require("./assets/images/Housemaid.jpg"),
+    poster: require("./assets/images/Housemaid.jpg"),
+    genres: ["Thriller", "Drama", "Mystery"],
+    duration: "2h 11m",
     releaseDate: "2025-12-19",
     status: "showing",
   },
@@ -40,6 +54,7 @@ export const movies: Movie[] = [
     description:
       "In his second year of fighting crime, Batman uncovers corruption in Gotham City while pursuing the Riddler, a sadistic serial killer targeting Gotham's elite, forcing the Dark Knight to confront his own family's dark secrets and redefine what justice means in a city drowning in decay.",
     image: require("./assets/images/Batman.jpg"),
+    poster: require("./assets/images/Batman.jpg"),
     genres: ["Action", "Crime", "Drama", "Thriller"],
     duration: "2h 56m",
     releaseDate: "2027-10-01",
@@ -71,6 +86,16 @@ export const useAppStore = create<AppState>((set, get) => ({
   booking: null,
   tickets: [],
   user: null,
+  favorites: [],
+
+  toggleFavorite: (movieId) => {
+    const favorites = get().favorites;
+    set({
+      favorites: favorites.includes(movieId)
+        ? favorites.filter((id) => id !== movieId)
+        : [...favorites, movieId],
+    });
+  },
 
   startBooking: (movieId, date) => {
     // Use the first showtime that hasn't started; if the day is over, tomorrow.
